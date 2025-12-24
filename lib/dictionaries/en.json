@@ -1,0 +1,9 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "objects": "Objects",
+    "certificates": "Certificates",
+    "contacts": "Contacts"
+  }
+}

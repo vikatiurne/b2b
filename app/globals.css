@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* @plugin "tailwindcss-animate" */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: hsl(210 20% 98%); 
+  --color-foreground: hsl(222 47% 11%); 
+  
+  --color-primary: hsl(222 47% 11%); 
+  --color-primary-foreground: hsl(210 40% 98%);
+
+  --color-secondary: hsl(210 40% 94%); 
+  --color-secondary-foreground: hsl(222 47% 11%);
+
+  --color-muted: hsl(210 40% 92%);
+  --color-muted-foreground: hsl(215 16% 47%);
+
+  --color-accent: hsl(210 40% 90%);
+  --color-accent-foreground: hsl(222 47% 11%);
+
+  --color-border: hsl(214 32% 85%);
+  --color-input: hsl(214 32% 85%);
+  --color-ring: hsl(222 47% 11%);
+
+  --radius-lg: 0.6rem;
+  --radius-md: calc(0.6rem - 2px);
+  --radius-sm: calc(0.6rem - 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans tracking-normal;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-bold text-primary;
+  }
+}
+
+/* Ефект "Скло на металі" для хедера */
+.glass {
+  background: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body {
+  padding-right: 0px !important;
+  width: 100% !important;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body[data-scroll-locked] {
+  overflow: auto !important;
+  margin-right: 0 !important;
+}

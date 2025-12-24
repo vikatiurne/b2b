@@ -24,6 +24,8 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ lang, dict, categories }: MobileMenuProps) {
+  const categoryTitleKey = lang === "ua" ? "title" : `title_${lang}`;
+  
   const mainLinks = [
     { href: "objects", label: dict.nav.objects },
     { href: "certificates", label: dict.nav.certificates },
@@ -74,10 +76,10 @@ export function MobileMenu({ lang, dict, categories }: MobileMenuProps) {
                   {categories?.map((cat) => (
                     <Link
                       key={cat.href}
-                      href={`/${lang}/${cat.href}`}
+                      href={`/${lang}/products/${cat.href}`}
                       className="px-10 py-2.5 text-sm text-slate-700 hover:bg-slate-100 transition-colors"
                     >
-                      {lang === "ua" ? cat.title : cat.title_en}
+                      {cat[categoryTitleKey as keyof typeof cat] || cat.title}
                     </Link>
                   ))}
                 </div>
@@ -86,7 +88,7 @@ export function MobileMenu({ lang, dict, categories }: MobileMenuProps) {
               {mainLinks.map((link) => (
                 <Link
                   key={link.href}
-                  href={`/${lang}/${link.href}`}
+                  href={`/${lang}/products/${link.href}`}
                   className="px-6 py-4 text-sm font-semibold hover:bg-slate-50 border-b transition-colors"
                 >
                   {link.label}

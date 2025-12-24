@@ -26,6 +26,7 @@ interface DesktopMenuProps {
 
 export function DesktopMenu({ lang, dict, categories }: DesktopMenuProps) {
   const pathname = usePathname();
+  const categoryTitleKey = lang === "ua" ? "title" : `title_${lang}`;
 
   const navItemStyles = (path: string) =>
     cn(
@@ -65,10 +66,10 @@ export function DesktopMenu({ lang, dict, categories }: DesktopMenuProps) {
                 <li key={category.href}>
                   <NavigationMenuLink asChild>
                     <Link
-                      href={`/${lang}/${category.href}`}
+                      href={`/${lang}/products/${category.href}`}
                       className="block text-primary rounded-md p-3 text-sm font-medium hover:bg-slate-100 transition-colors"
                     >
-                      {lang === "ua" ? category.title : category.title_en}
+                      {category[categoryTitleKey as keyof typeof category] || category.title}
                     </Link>
                   </NavigationMenuLink>
                 </li>

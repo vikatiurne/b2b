@@ -5,5 +5,10 @@
     "objects": "Obiekty",
     "certificates": "Certyfikaty",
     "contacts": "Kontakt"
-  }
+  },
+  "certificates": {
+  "title": "Zezwolenia i Certyfikaty",
+  "description": "Działamy zgodnie z międzynarodowymi standardami jakości.",
+  "no_certificate": "Nie znaleziono certyfikatów."
+}
 }

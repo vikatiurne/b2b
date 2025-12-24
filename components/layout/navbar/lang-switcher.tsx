@@ -9,10 +9,18 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { NavigationMenu, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+import { usePathname } from "next/navigation";
 
 export function LangSwitcher({ lang }: { lang: string }) {
+  const pathname = usePathname()
   const locales = ["ua", "en", "de", "pl"];
+
+  const redirectedPathname = (locale: string) => {
+    if (!pathname) return "/";
+    const segments = pathname.split("/");
+    segments[1] = locale; 
+    return segments.join("/");
+  };
 
   if (locales.length > 2) {
     return (
@@ -34,7 +42,7 @@ export function LangSwitcher({ lang }: { lang: string }) {
             {locales.map((l) => (
               <DropdownMenuItem key={l} asChild>
                 <Link
-                  href={`/${l}`}
+                  href={redirectedPathname(l)}
                   className={cn(
                     "w-full px-3 py-2 text-xs cursor-pointer block transition-colors outline-none",
                     lang === l
@@ -57,7 +65,7 @@ export function LangSwitcher({ lang }: { lang: string }) {
       {locales.map((l, index) => (
         <div key={l} className="flex items-center">
           <Link
-            href={`/${l}`}
+            href={redirectedPathname(l)}
             className={cn(
               "transition-colors hover:text-slate-100 uppercase",
               lang === l ? "text-white font-bold" : "text-gray-400"

@@ -5,5 +5,10 @@
     "objects": "Objects",
     "certificates": "Certificates",
     "contacts": "Contacts"
+  },
+  "certificates": {
+    "title": "Permissions & Certificates",
+    "description": "We operate in accordance with international quality standards.",
+    "no_certificate": "No certificates found."
   }
 }

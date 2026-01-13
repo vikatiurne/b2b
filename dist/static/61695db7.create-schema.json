@@ -1,0 +1,120 @@
+[
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "title",
+        "type": "string",
+        "title": "Назва (UA)"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "title_en",
+        "type": "string",
+        "title": "Назва (EN)"
+      },
+      {
+        "name": "title_de",
+        "type": "string",
+        "title": "Назва (DE)"
+      },
+      {
+        "name": "title_pl",
+        "type": "string",
+        "title": "Назва (PL)"
+      },
+      {
+        "options": {
+          "source": "title",
+          "maxLength": 96
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "slug",
+        "type": "slug",
+        "title": "URL шлях (Slug)"
+      },
+      {
+        "description": "Число для визначення черговості (1, 2, 3...)",
+        "name": "order",
+        "type": "number",
+        "title": "Порядок сортування"
+      }
+    ],
+    "name": "category",
+    "type": "document",
+    "title": "Категорії продукції"
+  },
+  {
+    "fields": [
+      {
+        "name": "title",
+        "type": "string",
+        "title": "Назва сертифікату (UA)"
+      },
+      {
+        "name": "title_en",
+        "type": "string",
+        "title": "Назва сертифікату (EN)"
+      },
+      {
+        "name": "title_de",
+        "type": "string",
+        "title": "Назва сертифікату (DE)"
+      },
+      {
+        "name": "title_pl",
+        "type": "string",
+        "title": "Назва сертифікату (PL)"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "name": "image",
+        "type": "image",
+        "title": "Зображення сертифікату"
+      },
+      {
+        "name": "order",
+        "type": "number",
+        "title": "Порядок відображення"
+      }
+    ],
+    "name": "certificate",
+    "type": "document",
+    "title": "Сертифікати"
+  }
+]

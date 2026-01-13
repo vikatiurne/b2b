@@ -1,7 +1,8 @@
 import { type SchemaTypeDefinition } from 'sanity'
-import { categoryType } from './category'
+import { categorySchema } from './category'
 import certificate from './certificate'
+import { softline82Schema } from './softline-82'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [categoryType, certificate],
+  types: [categorySchema, softline82Schema, certificate],
 }

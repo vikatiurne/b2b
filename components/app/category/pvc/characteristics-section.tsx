@@ -33,7 +33,9 @@ export const CharacteristicsSection = ({ softline82, lang, t }:CharacteristicsSe
                   alt={getLocalizedText(softline82, "title", lang)}
                   width={400}
                   height={300}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105 mx-auto lg:mx-0 rounded-md"
+                  priority={false}
                 />
               ) : null}
               <div className="space-y-3">

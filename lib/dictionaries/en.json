@@ -12,12 +12,46 @@
     "no_certificate": "No certificates found."
   },
     "pvc":{
-
+      "in_development": "In development",
+      "title": "PVC Systems",
+    "one": "Softline 82",
+    "two": "Softline 76",
+    "three": "Softline 60",
+    "width": "Installation width",
+    "characteristics": "Technical characteristics"
   },
   "wood":{
 
   },
   "alum":{
 
+  },
+  "errors": {
+    "category_load_failed": "Something went wrong",
+    "category_load_description": "Failed to load category data. Please try refreshing the page.",
+    "retry_button": "Try again"
+  },
+  "alum": {
+    "title": "Aluminum Systems",
+    "page_title": "Aluminum Systems",
+    "coming_soon": "Page under development"
+  },
+  "wood": {
+    "title": "Wooden Systems",
+    "page_title": "Wooden Systems",
+    "coming_soon": "Page under development"
+  },
+  "pages": {
+    "home": "Home",
+    "objects": "Objects",
+    "contacts": "Contacts",
+    "page_title": "Page",
+    "language": "Language"
+  },
+  "global_error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Our engineers are already working on solving the problem.",
+    "retry_button": "Try again",
+    "home_button": "Go to home"
   }
 }

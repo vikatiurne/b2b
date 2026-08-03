@@ -1,17 +1,22 @@
+import { getDictionary } from "../dictionaries";
+import { Locale } from "../dictionaries";
+
 export default async function ObjectsPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
+  const dict = await getDictionary(lang as Locale);
+  
   return (
     <div className="flex min-h-screen items-center justify-center bg-white dark:bg-black">
       <div className="text-center">
         <h1 className="text-3xl font-bold uppercase tracking-tighter text-primary">
-          Сторінка: Objects
+          {dict.pages.page_title}: {dict.pages.objects}
         </h1>
         <p className="mt-2 text-slate-500 uppercase text-[10px] tracking-widest">
-          Мова: {lang}
+          {dict.pages.language}: {lang}
         </p>
       </div>
     </div>

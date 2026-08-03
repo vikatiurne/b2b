@@ -1,13 +1,16 @@
 import { notFound } from "next/navigation";
-import { client } from "@/sanity/lib/client";
+import { client, cachedClient } from "@/sanity/lib/client";
 import { AlumView,  PvcView, WoodView } from "@/components/app/category";
 import { getDictionary, Locale } from "../../dictionaries";
 import { categoriesQuery, softline82Query } from "@/sanity/lib/queries";
 import { Softline82Item } from "@/types/queries/softline82";
 import { CategoryItem } from "@/types/queries/categories";
-import { groq } from "next-sanity";
+import { Dictionary } from "@/types/shared/locale";
 
-const ALLOWED_CATEGORIES = ["pvc", "alum", "wood"];
+const ALLOWED_CATEGORIES = ["pvc", "alum", "wood"] as const;
+type AllowedCategory = typeof ALLOWED_CATEGORIES[number];
+
+export const revalidate = 1800; // Revalidate every 30 minutes
 
 export default async function CategoryPage({
   params,
@@ -16,14 +19,25 @@ export default async function CategoryPage({
 }) {
   const { lang, category: categorySlug } = await params;
 
-  const [softline82Data, categoryData, dict] = await Promise.all([
-    client.fetch<Softline82Item>(softline82Query),
-    client.fetch<CategoryItem | null>(categoriesQuery, { systemId: categorySlug }),
-    getDictionary(lang as  Locale),
-  ]);
+  if (!ALLOWED_CATEGORIES.includes(categorySlug as AllowedCategory)) {
+    notFound();
+  }
 
+  let categoryData: CategoryItem | null = null;
+  let dict: Dictionary;
 
-  if (!ALLOWED_CATEGORIES.includes(categorySlug)) {
+  try {
+    [categoryData, dict] = await Promise.all([
+      cachedClient.fetch<CategoryItem | null>(categoriesQuery, { systemId: categorySlug }, {
+        next: { 
+          revalidate: 1800,
+          tags: ['categories'],
+        },
+      }),
+      getDictionary(lang as Locale),
+    ]);
+  } catch (error) {
+    console.error("Failed to fetch category data:", error);
     notFound();
   }
 
@@ -31,9 +45,25 @@ export default async function CategoryPage({
     notFound();
   }
 
+  // Load softline82 only for PVC category
+  let softline82Data: Softline82Item | null = null;
+  if (categoryData.systemId === "pvc") {
+    try {
+      softline82Data = await cachedClient.fetch<Softline82Item>(softline82Query, {}, {
+        next: { 
+          revalidate: 1800,
+          tags: ['softline82'],
+        },
+      });
+    } catch (error) {
+      console.error("Failed to fetch softline82 data:", error);
+      // Continue without softline82 data
+    }
+  }
+
   switch (categoryData.systemId) {
     case "pvc":
-      return <PvcView category={categoryData} lang={lang  as Locale} t={dict.pvc} softline82={softline82Data}/>;
+      return <PvcView category={categoryData} lang={lang as Locale} t={dict.pvc} softline82={softline82Data!}/>;
     case "alum":
       return <AlumView category={categoryData} categoryDict={dict.alum} />;
     case "wood":

@@ -4,7 +4,7 @@ import { match } from '@formatjs/intl-localematcher';
 import Negotiator from 'negotiator';
 
 const locales = ['ua', 'en', 'pl', "de"];
-const defaultLocale = 'en';
+const defaultLocale = 'ua';
 
 function getLocale(request: NextRequest) {
   const negotiatorHeaders: Record<string, string> = {};

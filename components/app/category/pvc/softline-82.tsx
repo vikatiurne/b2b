@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Softline82Item } from "@/types/queries/softline82";
 import { getLocalizedText } from "@/types/shared/locale";
 import { CharacteristicsSection } from "./characteristics-section";
+import React from 'react';
 
 interface Softline82Props {
   softline82: Softline82Item;
@@ -10,9 +11,7 @@ interface Softline82Props {
   t: Record<string, any>;
 }
 
-export const Softline82 = ({ softline82, lang, t }: Softline82Props) => {
-  console.log(softline82.characteristics);
-
+export const Softline82 = React.memo(({ softline82, lang, t }: Softline82Props) => {
   return (
     <div className="space-y-3">
       <h2 className="text-xl">{getLocalizedText(softline82, "title", lang)}</h2>
@@ -21,4 +20,4 @@ export const Softline82 = ({ softline82, lang, t }: Softline82Props) => {
       </Card>
     </div>
   );
-};
+});

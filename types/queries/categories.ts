@@ -4,7 +4,7 @@ export type AllowedCategories = "pvc" | "alum" | "wood";
 
 export interface CategoryItem {
   _id: string;
-  _type: "softline82Query";
+  _type: "category";
   title: LocalizedField<string>;
   systemId: AllowedCategories;
   slug: string;

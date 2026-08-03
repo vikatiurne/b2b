@@ -1,10 +1,21 @@
-import { createClient } from 'next-sanity'
+import { createClient, type SanityClient } from 'next-sanity'
 
 import { apiVersion, dataset, projectId } from '../env'
 
-export const client = createClient({
+// Main client for dynamic content
+export const client: SanityClient = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true, 
+  useCdn: true,
+})
+
+// Cached client for static content (categories, etc.)
+export const cachedClient: SanityClient = createClient({
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: true,
+  perspective: 'published',
+  stega: false,
 })

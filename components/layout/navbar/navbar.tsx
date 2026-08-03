@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LangSwitcher } from "./lang-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { DesktopMenu } from "./desktop-menu";
+import { Dictionary } from "@/types/shared/locale";
 
 interface Category {
   title: string;
@@ -19,7 +20,7 @@ export default function Navbar({
   initialCategories,
 }: {
   lang: string;
-  dict: any;
+  dict: Dictionary;
   initialCategories: Category[];
 }) {
 

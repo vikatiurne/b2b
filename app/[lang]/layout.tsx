@@ -11,8 +11,8 @@ export default async function RootLayout({
   const { lang } = await params;
 
   return (
-    <html lang={lang}>
-      <body>
+    <html lang={lang} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <Header lang={lang} />
         <main>{children}</main>
       </body>

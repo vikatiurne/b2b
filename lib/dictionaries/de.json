@@ -12,12 +12,46 @@
   "no_certificate": "Keine Zertifikate gefunden.."
 },
   "pvc":{
-
+    "in_development": "In Entwicklung",
+     "title": "PVC-Systeme",
+    "one": "Softline 82",
+    "two": "Softline 76",
+    "three": "Softline 60",
+    "width": "Montagebreite",
+    "characteristics": "Technische Eigenschaften"
   },
   "wood":{
 
   },
   "alum":{
 
+  },
+  "errors": {
+    "category_load_failed": "Etwas ist schief gelaufen",
+    "category_load_description": "Kategoriedaten konnten nicht geladen werden. Bitte versuchen Sie, die Seite zu aktualisieren.",
+    "retry_button": "Erneut versuchen"
+  },
+  "alum": {
+    "title": "Aluminiumsysteme",
+    "page_title": "Aluminiumsysteme",
+    "coming_soon": "Seite in Entwicklung"
+  },
+  "wood": {
+    "title": "Holzsysteme",
+    "page_title": "Holzsysteme",
+    "coming_soon": "Seite in Entwicklung"
+  },
+  "pages": {
+    "home": "Startseite",
+    "objects": "Objekte",
+    "contacts": "Kontakte",
+    "page_title": "Seite",
+    "language": "Sprache"
+  },
+  "global_error": {
+    "title": "Etwas ist schief gelaufen",
+    "description": "Ein unerwarteter Fehler ist aufgetreten. Unsere Ingenieure arbeiten bereits an der Lösung des Problems.",
+    "retry_button": "Erneut versuchen",
+    "home_button": "Zur Startseite"
   }
 }

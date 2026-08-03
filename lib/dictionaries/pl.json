@@ -12,12 +12,46 @@
   "no_certificate": "Nie znaleziono certyfikatów."
 },
   "pvc":{
-
+    "in_development": "W przygotowaniu",
+    "title": "Systemy PCV",
+    "one": "Softline 82",
+    "two": "Softline 76",
+    "three": "Softline 60",
+    "width": "Szerokość montażowa",
+    "characteristics": "Charakterystyka techniczna"
   },
   "wood":{
 
   },
   "alum":{
 
+  },
+  "errors": {
+    "category_load_failed": "Coś poszło nie tak",
+    "category_load_description": "Nie udało się załadować danych kategorii. Spróbuj odświeżyć stronę.",
+    "retry_button": "Spróbuj ponownie"
+  },
+  "alum": {
+    "title": "Systemy aluminiowe",
+    "page_title": "Systemy aluminiowe",
+    "coming_soon": "Strona w przygotowaniu"
+  },
+  "wood": {
+    "title": "Systemy drewniane",
+    "page_title": "Systemy drewniane",
+    "coming_soon": "Strona w przygotowaniu"
+  },
+  "pages": {
+    "home": "Strona główna",
+    "objects": "Obiekty",
+    "contacts": "Kontakt",
+    "page_title": "Strona",
+    "language": "Język"
+  },
+  "global_error": {
+    "title": "Coś poszło nie tak",
+    "description": "Wystąpił nieoczekiwany błąd. Nasi inżynierowie już pracują nad rozwiązaniem problemu.",
+    "retry_button": "Spróbuj ponownie",
+    "home_button": "Przejdź do strony głównej"
   }
 }
